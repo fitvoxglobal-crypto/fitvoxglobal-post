@@ -164,7 +164,7 @@ def cards4(items, theme, h=262):
             '<div style="display: flex; gap: 24px">' + card(*items[2]) + card(*items[3]) + '</div></div>\n')
 
 
-def stats(items, theme, gap=26, h=None):
+def stats(items, theme, gap=26, size=60):
     """items: (big, label)"""
     txt = '#0F2A22' if theme != 'dark' else '#ffffff'
     big = ACC[theme] if theme != 'mint' else '#14573C'
@@ -173,7 +173,7 @@ def stats(items, theme, gap=26, h=None):
         out += ('<div style="display: flex; align-items: center; gap: 34px; box-sizing: border-box; padding: 30px 38px; border-radius: 36px; %s">'
                 '<div style="flex: none; width: 330px; font-size: %dpx; line-height: 1; font-weight: 800; letter-spacing: -0.03em; color: %s">%s</div>'
                 '<div style="flex: 1; font-size: 30px; line-height: 1.3; font-weight: 600; color: %s">%s</div></div>\n'
-                ) % (card_bg(theme), 76 if len(b) <= 9 else 62, big, b, txt, label)
+                ) % (card_bg(theme), size, big, b, txt, label)
     return '<div style="position: relative; display: flex; flex-direction: column; gap: %dpx">' % gap + out + '</div>\n'
 
 
